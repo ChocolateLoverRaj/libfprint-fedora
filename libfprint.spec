@@ -38,12 +38,20 @@ Requires:       %{name}%{?_isa} = %{version}-%{release}
 The %{name}-devel package contains libraries and header files for
 developing applications that use %{name}.
 
+%package        tests
+Summary:        Tests for the %{name} package
+Requires:       %{name}%{?_isa} = %{version}-%{release}
+
+%description tests
+The %{name}-tests package contains tests that can be used to verify
+the functionality of the installed %{name} package.
+
 %prep
 %autosetup -S git -n libfprint-v%{version}
 
 %build
 # Include the virtual image driver for integration tests
-%meson -Ddrivers=all -Dinstalled-tests=false
+%meson -Ddrivers=all
 %meson_build
 
 %install
@@ -69,6 +77,10 @@ developing applications that use %{name}.
 %{_libdir}/pkgconfig/%{name}-2.pc
 %{_datadir}/gir-1.0/*.gir
 %{_datadir}/gtk-doc/html/libfprint-2/
+
+%files tests
+%{_libexecdir}/installed-tests/libfprint-2/
+%{_datadir}/installed-tests/libfprint-2/
 
 %changelog
 %autochangelog
