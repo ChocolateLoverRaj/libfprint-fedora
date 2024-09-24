@@ -1,6 +1,6 @@
 Name:           libfprint
 
-Version:        1.94.7
+Version:        1.94.8
 Release:        %autorelease
 Summary:        Toolkit for fingerprint scanner
 
