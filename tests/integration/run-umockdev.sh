@@ -2,7 +2,7 @@
 set -u
 
 # Switch into the tests directory
-cd source/tests || exit 1
+cd /usr/share/installed-tests/libfprint-2 || exit 1
 
 # check if we need to install additional packages
 # which is the case if we are on RHEL 8
@@ -14,7 +14,7 @@ if [[ "$ID" = *"rhel"* ]] && [[ "$VERSION_ID" == *"8"* ]]; then
     pip3 install python-dbusmock
 fi
 
-# Each directory in source/tests is a umockdev based test
+# Each directory in /usr/share/installed-tests/libfprint-2 is a umockdev based test
 # discover them
 declare -a TESTS=()
 for f in *; do
@@ -27,7 +27,7 @@ export FP_DEVICE_EMULATION=1
 RESULT=0
 for test in ${TESTS[@]}; do
     echo "$test"
-    ./umockdev-test.py "$test"
+    /usr/libexec/installed-tests/libfprint-2/umockdev-test.py "$test"
     RES=$?
     echo "$test finished with return code $RES"
     echo ""
