@@ -1,0 +1,10 @@
+policy_module(fprintd_cros_fp, 1.3)
+
+gen_require(`
+    type fprintd_t;
+')
+
+type cros_fp_device_t;
+dev_node(cros_fp_device_t)
+
+allow fprintd_t cros_fp_device_t:chr_file { getattr ioctl lock map open read write };
